@@ -1,0 +1,20 @@
+
+@if (usuarioLogueado) { 
+  <p>Bienvenido, {{ Nombre }}!</p> 
+} @else { 
+  <p>Hasta Pronto!, {{ Nombre }}!</p> 
+} 
+
+<button (click)="toggleLogin()">
+    {{ usuarioLogueado ? 'Cerrar sesión' : 'Iniciar sesión' }}
+  </button>
+
+@for (producto of productos; track producto.id) { 
+  <div class="card"> 
+    <h3>{{ producto.nombre }}</h3> 
+    <p>{{ producto.precio }}</p> 
+  </div>
+}@empty{
+  <p></p>
+  <button>{{}}</button>
+}
